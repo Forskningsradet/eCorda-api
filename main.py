@@ -92,6 +92,7 @@ def pull_data(client_id: str,
         # If it is close to expiering, attempt to fetch a new one
         if (time.time() - start_time + 30) > expires_in:
             access_token, expires_in = fetch_access_token(client_id, client_secret)
+            token_headers = {'Authorization': 'Bearer ' + access_token}
 
         params = {'pageNumber': page_number, 'size': page_size}
         resource_data = requests.get(url=url, params=params, headers=token_headers)
